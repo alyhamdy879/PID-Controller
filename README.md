@@ -8,6 +8,10 @@ A closed-loop position controller built entirely from analog electronics: TL084 
   <img src="img/PCB.jpeg" alt="PCB implementation with gear motor and potentiometers" width="600">
 </p>
 
+## Overview
+
+A DC motor keeps rotating for as long as voltage is applied, so a fixed drive voltage cannot stop it at a chosen angle. This project closes the loop: it compares the measured position with the desired one and drives the motor according to the error. Each of the P, I and D actions has its own op-amp stage and potentiometer, so each can be adjusted independently.
+
 ## Presentation video
 
 <p align="center">
@@ -27,6 +31,15 @@ Vref ──► Subtractor ──► P, I, D ──► Summer ──► Push-pull
               ▲                                                       │
               └────────── Buffer ◄── Feedback potentiometer ◄─────────┘
 ```
+
+The error is `Ve = Vref - Vfb`. Its sign sets the direction of rotation, and its size shows how far the motor is from the target.
+
+- **Buffer:** a voltage follower that stops the subtractor from loading the feedback potentiometer.
+- **Proportional:** reacts to the present error.
+- **Integral:** reacts to the accumulated error and helps reduce steady-state error. R2 limits the DC gain to reduce drift.
+- **Derivative:** reacts to the rate of change of the error and adds damping. R4 limits the high-frequency gain.
+- **Summer:** combines the three outputs.
+- **Push-pull driver:** supplies the motor current in both directions.
 
 ## Circuit
 
@@ -57,6 +70,24 @@ Values as used in the Proteus schematics above.
 | Subtractor and summer resistors | 10 kΩ |
 | Driver base resistor (R15) | 470 Ω |
 | Supply capacitors (C1, C5) | 470 µF |
+
+## Controller gains
+
+The ideal transfer function, including the summing amplifier:
+
+```
+VPID(s)    R9 P      R9        R2                    R9     D C6 s
+------- = ------- + ---- * ------------------------- + ---- * -----------
+ Ve(s)     R6 R1     R5    (R3 + I)(1 + s R2 C4)      R7     1 + s R4 C6
+```
+
+Calculated from the schematic values:
+
+| Gain | Range | Adjusted by |
+|---|---|---|
+| Kp | 0 to 10 | P |
+| Ki | about 4.1 to 45 s⁻¹ | I (lower resistance gives higher gain) |
+| Kd | 0 to 0.22 s | D |
 
 ## Results
 
@@ -94,6 +125,15 @@ PD gives the least overshoot, while adding integral action reduces the steady-st
   <img src="img/Breadboard.jpeg" alt="Breadboard prototype" width="600">
 </p>
 
+## Design notes and limitations
+
+- The driver has no base biasing, so it has a crossover dead zone: small control signals may not move the motor.
+- The driver is outside the op-amp feedback loop, so only the overall position loop can reduce that dead zone.
+- The reference potentiometer is not buffered, so the subtractor input loads it slightly.
+- The derivative stage can amplify high-frequency noise.
+- The feedback polarity must be negative. If it is reversed, the motor will not settle at the target.
+- The measurable position is limited to the mechanical travel of the feedback potentiometer.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -111,4 +151,13 @@ PD gives the least overshoot, while adding integral action reduces the steady-st
 
 ## Team
 
-Team members and their roles are listed in the [project report](Report/Control_Project_report%20.pdf).
+- محمد محمود محمد الأعصر
+- أحمد رائد احمد
+- أسماء محمد ابوزيد
+- ياسمين سمير محمد
+- منة الله مجاهد رشدي
+- ضياء صلاح الدين عبد المنعم
+- عبد الرحمن محمد احمد
+- علي حمدي علي
+- محمد محمود عاطف صالح
+- ملك خالد شحات محمد
