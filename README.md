@@ -149,15 +149,3 @@ PD gives the least overshoot, while adding integral action reduces the steady-st
 2. Open `simulation/positioncontrol report.pdsprj` in Proteus.
 3. Run the simulation and adjust the P, I and D potentiometers.
 
-## Team
-
-- محمد محمود محمد الأعصر
-- أحمد رائد احمد
-- أسماء محمد ابوزيد
-- ياسمين سمير محمد
-- منة الله مجاهد رشدي
-- ضياء صلاح الدين عبد المنعم
-- عبد الرحمن محمد احمد
-- علي حمدي علي
-- محمد محمود عاطف صالح
-- ملك خالد شحات محمد
