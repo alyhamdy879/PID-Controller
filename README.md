@@ -1,6 +1,6 @@
 # Analog PID Position Controller for a DC Motor
 
-A closed-loop position controller built entirely from analog electronics: TL084 op-amps for the P, I and D actions, and a TIP3055/TIP2955 push-pull stage to drive the motor
+A closed-loop position controller built entirely from analog electronics: TL084 op-amps for the P, I and D actions, and a TIP3055/TIP2955 push-pull stage to drive the motor.
 
 *Analog Control Project, Department of Electronics and Communications Engineering, Faculty of Engineering, Helwan University.*
 
