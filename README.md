@@ -143,6 +143,28 @@ PD gives the least overshoot, while adding integral action reduces the steady-st
 | [`pcb/`](pcb/) | Proteus PCB layout project |
 | [`img/`](img/) | Schematics, plots and photos |
 
+## Team
+
+- Abdelrahman Youssef
+- Mohamed Elaaser
+- Ahmed Raed
+- Aly Hamdy
+- Yasmin Samir
+- Asmaa Abuzeid
+- Menna Megahed
+- Malak Khaled
+- Mohamed Atef
+- Diaa Salah-Elden
+
+## License
+
+| Content | License |
+|---|---|
+| Hardware design files (`pcb/`, `simulation/` and the schematics in `img/`) | [CERN-OHL-P v2](LICENSE-HARDWARE) |
+| Everything else, including the report, photos and plots | [MIT](LICENSE) |
+
+Copyright (c) 2027 the team members listed above.
+
 ## Getting started
 
 1. Clone the repository: `git clone https://github.com/alyhamdy879/PID-Controller.git`
